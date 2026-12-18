@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TN: Data Governance That Travels Through SQL, Dataframe, and LLM Pipelines</title>
+  <link rel="canonical" href="https://gsaluncf.github.io/research-papers/tn-data-governance/">
+  <link rel="stylesheet" href="../style.css">
+  <meta name="citation_title" content="TN: Data Governance That Travels Through SQL, Dataframe, and LLM Pipelines">
+  <meta name="citation_author" content="Gil Salu">
+  <meta name="citation_author" content="Marios Petrov">
+  <meta name="citation_author" content="Paige Grimes">
+  <meta name="citation_publication_date" content="2026/11/12">
+  <meta name="citation_doi" content="10.5281/zenodo.24166642">
+  <meta name="citation_pdf_url" content="https://gsaluncf.github.io/research-papers/tn-data-governance/tn-data-governance.pdf">
+</head>
+<body>
+  <main>
+    <nav aria-label="Publications"><a href="../">Gil Salu’s research papers</a></nav>
+    <article>
+      <h1>TN: Data Governance That Travels Through SQL, Dataframe, and LLM Pipelines</h1>
+      <p class="authors">Gil Salu, Marios Petrov, Paige Grimes</p>
+      <p class="details">Preprint · <time datetime="2026-11-12">November 12, 2026</time></p>
+      <p class="links"><a href="tn-data-governance.pdf">Read the PDF</a> · <a href="https://doi.org/10.5281/zenodo.24166642">Zenodo DOI</a></p>
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>Data governance (access rules, purpose limits, obligations, and claims about what data means) is enforced where data is stored and served, but derived data rarely inherits it. Query results, aggregates, and reports written by large language models (LLMs) leave the system that governed their inputs, and downstream consumers cannot tell which rules still bind them. TN represents a value together with its source policies. A calculation on governed inputs produces another governed value carrying their policies. Signed claims retain their original authors and subjects. Each receiving endpoint verifies the policies bound to the result and decides the proposed use under its own authorities and keys.</p>
+        <p>An analyst joins two tables to prepare a financial report. The query filters on companies.active and returns the selected amounts. Although the active flag is absent from the result, those amounts carry the internal-use policy on companies. A dataframe aggregate computed from them inherits that policy. When an application supplies a governed value to an inference server, the server puts its policies and claims in the model’s prompt before the model can request a protected field. Immediately before generation, the runtime checks that the scheduled input tokens and settings match the task it authorized.</p>
+        <p>In our evaluation, Qwen3-4B generated an HTML report from data queried in SQL, aggregated in Polars, and formatted in Python. The report retained the source policies and original claims. With 100 000 input rows, the median time from query execution to report return was 4.25 s over 5 runs, including inference, logging, recipient verification, and submission for human review. TN is a wire protocol for exchanging governed values between applications. Its adapters let developers use ordinary SQL queries, Polars expressions, Python operators, and calls to an inference server. As long as the application passes governed values through these interfaces, the adapters package each result with its policies and claims automatically.</p>
+      </section>
+      <p class="details">PDF reproduced unchanged from Zenodo under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

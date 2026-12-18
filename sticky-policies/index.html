@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoK: Sticky Policies Come Unstuck: Where Data-Governance Claims End at Generative Handoffs</title>
+  <link rel="canonical" href="https://gsaluncf.github.io/research-papers/sticky-policies/">
+  <link rel="stylesheet" href="../style.css">
+  <meta name="citation_title" content="SoK: Sticky Policies Come Unstuck: Where Data-Governance Claims End at Generative Handoffs">
+  <meta name="citation_author" content="Gil Salu">
+  <meta name="citation_author" content="Marios Petrov">
+  <meta name="citation_author" content="Paige Grimes">
+  <meta name="citation_publication_date" content="2026/11/12">
+  <meta name="citation_doi" content="10.5281/zenodo.24168093">
+  <meta name="citation_pdf_url" content="https://gsaluncf.github.io/research-papers/sticky-policies/sticky-policies.pdf">
+</head>
+<body>
+  <main>
+    <nav aria-label="Publications"><a href="../">Gil Salu’s research papers</a></nav>
+    <article>
+      <h1>SoK: Sticky Policies Come Unstuck: Where Data-Governance Claims End at Generative Handoffs</h1>
+      <p class="authors">Gil Salu, Marios Petrov, Paige Grimes</p>
+      <p class="details">Preprint · <time datetime="2026-11-12">November 12, 2026</time></p>
+      <p class="links"><a href="sticky-policies.pdf">Read the PDF</a> · <a href="https://doi.org/10.5281/zenodo.24168093">Zenodo DOI</a></p>
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>Modern applications move data through databases, APIs, observability pipelines, and generative systems; each hop can create a new data object: a stored derivative, an agent&#x27;s tool result, per-step logs. Each component may correctly enforce its controls while the end-to-end path loses the governance basis for new outputs. LLMs both ease and complicate this crossing: they interpret ordinary-language claims without the sender&#x27;s executable policy grammar, yet create content probabilistically and may release it.</p>
+        <p>We characterize data-governance preservation as an architectural property of generative paths under a declared scope and trust model. At each in-scope use or release, the responsible mechanism must identify the exact output&#x27;s applicable claims, join them with current request authority, and mediate every declared path. After content-changing derivation, authorized transition semantics must establish the output&#x27;s governance basis and make it obtainable or resolvable downstream. We formalize this as a decision-factorization condition: correctness is possible exactly when every trusted-state equivalence class retains a common permitted decision; no universal policy language is required.</p>
+        <p>We evaluate sixteen mechanism families across six lifecycle stages and four cross-stage interfaces, and we adjudicate eight product- and protocol-specific boundary paths selected as the strongest public candidates for demonstrating full continuation. Every stage has a released stage-local witness. Yet no inspected released path gives an independently governed receiver an authenticated, inspectable account of upstream governance across a content-changing derivation. Relative to each path&#x27;s declared scope, six of the eight first become unsupported at derivation to handoff, two at semantics to enforcement. Positive controls confirm the method credits paths that compose. Natural language reduces policy-syntax interoperability costs but does not authenticate the claimant, bind a claim to the exact output, or prove enforcement.</p>
+      </section>
+      <p class="details">PDF reproduced unchanged from Zenodo under <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

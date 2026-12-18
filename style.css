@@ -1,0 +1,67 @@
+html {
+  color: #18222e;
+  background: #faf9f6;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.75rem 1.25rem 3rem;
+}
+
+nav {
+  margin-bottom: 1.4rem;
+  font-size: 0.9rem;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.9rem, 4.5vw, 2.65rem);
+  line-height: 1.16;
+  margin: 0 0 0.8rem;
+}
+
+h2 {
+  margin: 1.5rem 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: #004d70;
+  text-underline-offset: 0.15em;
+}
+
+.authors,
+.paper-title {
+  font-weight: 600;
+}
+
+.details {
+  color: #455363;
+  font-size: 0.9rem;
+}
+
+.papers {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+}
+
+.papers li {
+  border-top: 1px solid #ccd2d6;
+  padding: 0.85rem 0;
+}
+
+.papers p {
+  margin: 0.3rem 0 0;
+}
