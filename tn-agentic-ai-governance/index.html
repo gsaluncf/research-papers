@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TN: Data Governance for Agentic AI with Encryption and ASIDE Rotation</title>
+  <link rel="canonical" href="https://gsaluncf.github.io/research-papers/tn-agentic-ai-governance/">
+  <link rel="stylesheet" href="../style.css">
+  <meta name="citation_title" content="TN: Data Governance for Agentic AI with Encryption and ASIDE Rotation">
+  <meta name="citation_author" content="Gil Salu">
+  <meta name="citation_author" content="Marios Petrov">
+  <meta name="citation_author" content="Paige Grimes">
+  <meta name="citation_publication_date" content="2026/12/17">
+  <meta name="citation_pdf_url" content="https://gsaluncf.github.io/research-papers/tn-agentic-ai-governance/tn-agentic-ai-governance.pdf">
+</head>
+<body>
+  <main>
+    <nav aria-label="Publications"><a href="../">Gil Salu’s research papers</a></nav>
+    <article>
+      <h1>TN: Data Governance for Agentic AI with Encryption and ASIDE Rotation</h1>
+      <p class="authors">Gil Salu, Marios Petrov, Paige Grimes</p>
+      <p class="details">Preprint · <time datetime="2026-12-17">December 17, 2026</time></p>
+      <p class="links"><a href="tn-agentic-ai-governance.pdf">Read the PDF</a></p>
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>Data sent through company services often carries policies about which data a model may use, for what purpose, and what it may disclose. PEEP pairs real user prompts with marked personal details and synthetic sharing rules, and ASIDE separates data from instructions in the model’s input representation. TN complements these mechanisms by binding signed, encrypted policies to the values they govern.</p>
+        <p>TN represents a governed value as a signed, encrypted object containing the value, its data-use policy, and links to records of required actions. When a language model requests a field, the inference server verifies the object’s signature, checks the requested use against the policy, and confirms it has the keys required to decrypt the field. For each authorized field, the server decrypts the value, records the access, and gives the value to the model on its next turn. With ASIDE enabled, the server rotates the input vectors of tokens that fall entirely within the decrypted value. Both TN conditions used the same signed requests, Laguna S 2.1 revision, sampling settings, and field-access checks; the only difference was whether the server rotated the input vectors of the values it opened. On the same 2,657 PEEP requests, 2.2% of replies under TN with ASIDE contained a complete marked private detail, compared with 17.1% under TN without ASIDE and 40.7% under plain-text input. Paired on the same requests, the rotation moved the rate from about one reply in six to about one in forty-five (difference 14.9 percentage points, odds ratio 0.029, exact <var>p</var> = 2.1 × 10<sup>−104</sup>).</p>
+        <p>We also evaluate signed-policy checks across a report workflow. Signed replies from the PEEP runs become the governed input: the TN adapter opens each reply under policy, Polars computes a report frame per case, and Qwen4-35B-A3B drafts two HTML tables per case, one for internal use and one for external delivery. The inference server checks each draft against the destination’s policy before delivery, and a separately launched recipient verifies the signed records and re-runs the checks. Across 2,657 verified reply cases per condition, drafts failed the pre-delivery checks 20% less often under TN with ASIDE than under TN without ASIDE (72 held drafts against 90). The recipient accepted every delivered report in both conditions, and all 5 staged failures were caught: three altered reports, one altered audit record, and one revoked reader kit.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
